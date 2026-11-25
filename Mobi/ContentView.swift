@@ -5,15 +5,9 @@ struct ContentView: View {
     // body는 화면에 어떤 뷰를 표시할지 정의합니다.
     var body: some View {
         // 샘플 결과 수에 디자인 시스템의 글자 스타일과 색상을 적용합니다.
-        Text("매물 2대")
-            .font(AppTypography.resultCount)
-            .foregroundStyle(AppColors.textPrimary)
-            // 텍스트를 담는 영역을 화면에 맞게 늘립니다. 글자 크기는 font가 결정합니다.
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
-            .background {
-                // 배경만 화면 가장자리까지 확장해 상태 표시줄 뒤도 같은 색으로 채웁니다.
-                AppColors.canvas.ignoresSafeArea()
-            }
+        ListingFilterButton {
+            print("조건 버튼을 눌렀어요.")
+        }
     }
 }
 
