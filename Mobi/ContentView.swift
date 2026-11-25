@@ -3,13 +3,23 @@ import Playgrounds
 
 struct ContentView: View {
     var body: some View {
-        Text("Hello, world!")
-            .padding()
+        Text("매물 2대")
+            .foregroundStyle(AppColors.textPrimary)
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .background {
+                AppColors.canvas.ignoresSafeArea()
+            }
     }
 }
 
-#Preview {
+#Preview("MOVI 라이트") {
     ContentView()
+        .preferredColorScheme(.light)
+}
+#Preview("MOVI 다크") {
+    ContentView()
+        .preferredColorScheme(.dark)
+
 }
 
 #Playground {
