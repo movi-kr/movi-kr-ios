@@ -4,8 +4,13 @@ import SwiftUI
 struct VehicleSearchStartView: View {
     // let은 이 뷰가 전달받아 쓰는 고정 입력값입니다. 대수는 부모 화면이 전달합니다.
     let resultCount: Int
+    let vehicleSelection: VehicleSelection
     // () -> Void는 인자와 반환값이 없는 함수 타입입니다. 버튼을 눌렀을 때 실행할 코드를 부모가 넘겨줍니다.
     let onSearchKeyword: () -> Void
+    let purchase: PurchaseConditions
+    let onConditions: () -> Void
+    let onSelectModel: () -> Void
+    let onReset: () -> Void
     let onShowResults: () -> Void
 
     var body: some View {
@@ -14,7 +19,7 @@ struct VehicleSearchStartView: View {
             VStack(alignment: .leading, spacing: 22) {
                 header
                 searchMethods
-                ListingConditionSummary(vehicleScope: "전체", purchaseConditions: "제한 없음")
+                ListingConditionSummary(vehicleScope: vehicleSelection.label, purchaseConditions: purchase.label)
             }
             .padding(.horizontal, AppSpacing.large)
         }
@@ -22,6 +27,9 @@ struct VehicleSearchStartView: View {
         .safeAreaInset(edge: .bottom, spacing: 0) {
             // 목록을 스크롤해도 검색 버튼과 하단 도구 막대는 제자리에 둡니다.
             VStack(spacing: AppSpacing.compact) {
+                if vehicleSelection != .all || purchase != PurchaseConditions() {
+                    ListingConditionResetButton(action: onReset)
+                }
                 Button(action: onShowResults) {
                     Text("\(resultCount)대 매물 검색")
                         .font(AppTypography.itemTitle)
@@ -81,25 +89,30 @@ struct VehicleSearchStartView: View {
         .padding(.bottom, 2)
     }
 
-    // 두 검색 방법의 배치를 같은 행 컴포넌트로 재사용합니다. 현재 두 행은 선택 흐름 연결 전입니다.
+    // 차종 행을 누르면 제조사 선택부터 시작합니다. 구매 조건 행은 같은 배치를 사용합니다.
     private var searchMethods: some View {
         VStack(spacing: 0) {
-            VehicleSearchMethodRow(
-                icon: .car,
-                title: "모델로 찾기",
-                subtitle: "제조사 · 모델 · 연식"
-            )
+            Button(action: onSelectModel) {
+                VehicleSearchMethodRow(
+                    icon: .car,
+                    title: "모델로 찾기",
+                    subtitle: "제조사 · 모델 · 연식"
+                )
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityIdentifier("vehicle-search-open-model-picker")
 
             Rectangle()
                 .fill(AppColors.borderSubtle)
                 .frame(height: 1)
                 .accessibilityHidden(true)
 
-            VehicleSearchMethodRow(
-                icon: .filter,
-                title: "조건으로 찾기",
-                subtitle: "연료 · 주행거리 · 옵션 · 예산"
-            )
+            Button(action: onConditions) {
+                VehicleSearchMethodRow(icon: .filter, title: "조건으로 찾기", subtitle: "연료 · 주행거리 · 옵션 · 예산")
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
         }
     }
 }

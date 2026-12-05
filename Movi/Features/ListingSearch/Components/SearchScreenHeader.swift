@@ -6,6 +6,7 @@ struct SearchScreenHeader: View {
     // 기본값 false는 왼쪽 정렬입니다. 결과 화면은 true를 넘겨 제목을 가운데에 둡니다.
     var centered = false
     let onBack: () -> Void
+    var onClose: (() -> Void)? = nil
 
     var body: some View {
         Text(title)
@@ -24,6 +25,18 @@ struct SearchScreenHeader: View {
                 .buttonStyle(.plain)
                 .accessibilityLabel("뒤로가기")
                 .padding(.leading, AppSpacing.compact)
+            }
+            .overlay(alignment: .trailing) {
+                if let onClose {
+                    Button(action: onClose) {
+                        AppIcon.close.tinted(AppColors.textPrimary)
+                            .frame(width: AppControlSize.minimumTapTarget, height: AppControlSize.minimumTapTarget)
+                            .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel("닫기")
+                    .padding(.trailing, AppSpacing.compact)
+                }
             }
     }
 }

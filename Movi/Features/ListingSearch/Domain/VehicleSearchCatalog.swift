@@ -10,6 +10,10 @@ struct VehicleListing: Identifiable, Hashable, Sendable {
     let mileage: String
     let priceLabel: String
     let price: String
+    let fuel: String
+    let distanceKM: Int
+    let cashWon: Int?
+    let verifiedOptions: Set<String>
     let trim: String
     let imageName: String
 
@@ -21,6 +25,8 @@ struct VehicleListing: Identifiable, Hashable, Sendable {
 enum VehicleSearchRequest: Equatable, Hashable, Sendable {
     case all
     case keyword(String)
+    case vehicle(VehicleSelection)
+    case filtered(VehicleSelection, PurchaseConditions)
 
     // 화면에는 사용자가 입력한 표기를 유지하고, 검색에만 정규화된 값을 사용합니다.
     static func fromInput(_ input: String) -> Self? {
@@ -33,6 +39,8 @@ enum VehicleSearchRequest: Equatable, Hashable, Sendable {
         switch self {
         case .all: "전체 매물"
         case .keyword(let keyword): "검색어 · \(keyword)"
+        case .filtered(let selection, let purchase): [selection == .all ? nil : selection.label, purchase.label].compactMap { $0 }.joined(separator: " · ")
+        case .vehicle(let selection): selection == .all ? "전체 매물" : selection.label
         }
     }
 }
@@ -52,11 +60,13 @@ enum VehicleSearchCatalog {
         VehicleListing(
             id: "ioniq-5", manufacturer: "현대", model: "아이오닉 5", year: 2022,
             mileage: "46,200km", priceLabel: "현금 가격", price: "2,680만 원",
+            fuel: "전기", distanceKM: 46_200, cashWon: 26_800_000, verifiedOptions: ["rear_camera", "seat_heat"],
             trim: "롱레인지 · 전기", imageName: "ListingIoniq5"
         ),
         VehicleListing(
             id: "ev6", manufacturer: "기아", model: "EV6", year: 2023,
             mileage: "28,400km", priceLabel: "월 납입금", price: "월 38만 원",
+            fuel: "전기", distanceKM: 28_400, cashWon: nil, verifiedOptions: ["rear_camera"],
             trim: "롱레인지 에어 · 전기", imageName: "ListingEV6"
         )
     ]
@@ -64,15 +74,33 @@ enum VehicleSearchCatalog {
     // static을 붙여 카탈로그 객체를 따로 만들지 않고 타입 이름으로 접근합니다.
     static var listingCount: Int { listings.count }
 
-    // 매물이 있는 차종의 이름은 위 매물에서 가져옵니다. 아래에는 매물이 없는 예시 차종만 둡니다.
-    private static let modelsWithoutListings = [
-        ("현대", "아이오닉 6"), ("현대", "투싼")
-    ]
+    // Figma의 선택 목록입니다. 세부 연식은 시안에서 확인한 두 모델에만 제공합니다.
+    private static let modelCatalog: [VehicleModel] = [
+        VehicleModel(manufacturer: .hyundai, name: "아이오닉 5", years: [2023, 2022]),
+    ] + ["투싼", "쏘나타", "싼타페", "아이오닉 6", "아반떼", "그랜저", "코나"].map {
+        VehicleModel(manufacturer: .hyundai, name: $0)
+    } + [
+        VehicleModel(manufacturer: .kia, name: "EV6", years: [2024, 2023]),
+    ] + ["EV3", "K5", "스포티지", "쏘렌토", "카니발", "EV9", "셀토스", "K8"].map {
+        VehicleModel(manufacturer: .kia, name: $0)
+    }
+
+    static func models(for manufacturer: VehicleManufacturer) -> [VehicleModel] {
+        modelCatalog.filter { $0.manufacturer == manufacturer }
+    }
+
+    static func listings(for selection: VehicleSelection, purchase: PurchaseConditions = PurchaseConditions()) -> [VehicleListing] {
+        listings.filter { selection.includes($0) && purchase.includes($0) }
+    }
 
     static func search(_ request: VehicleSearchRequest) -> VehicleSearchOutcome {
         switch request {
         case .all:
             return .listings(listings)
+        case .filtered(let selection, let purchase):
+            return .listings(listings(for: selection, purchase: purchase))
+        case .vehicle(let selection):
+            return .listings(listings(for: selection))
         case .keyword(let keyword):
             let query = normalized(keyword)
             guard !query.isEmpty else { return .noMatchingModel }
@@ -84,9 +112,7 @@ enum VehicleSearchCatalog {
             }
 
             // 검색어가 차종과 일치하는 경우만 조회 성공 0건으로 반환합니다.
-            let knownModel = modelsWithoutListings.contains {
-                matches(query, manufacturer: $0.0, model: $0.1)
-            }
+            let knownModel = modelCatalog.contains { normalized($0.fullName).contains(query) }
             return knownModel ? .listings([]) : .noMatchingModel
         }
     }

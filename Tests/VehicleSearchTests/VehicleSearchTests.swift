@@ -3,6 +3,24 @@ import Testing
 @testable import VehicleSearch
 
 struct VehicleSearchTests {
+    @Test func manufacturerSelectionIncludesOnlyItsListings() {
+        let selection = VehicleSelection.manufacturer(.hyundai)
+        #expect(VehicleSearchCatalog.search(.vehicle(selection)).listingIDs == ["ioniq-5"])
+    }
+
+    @Test func selectionDistinguishesAllYearsFromAnEmptyYear() throws {
+        let model = try #require(VehicleSearchCatalog.models(for: .hyundai).first)
+        #expect(model.name == "아이오닉 5")
+        #expect(model.years == [2023, 2022])
+        #expect(VehicleSearchCatalog.search(.vehicle(.model(model, year: nil))).listingIDs == ["ioniq-5"])
+        #expect(VehicleSearchCatalog.search(.vehicle(.model(model, year: 2023))).listingIDs == [])
+        #expect(VehicleSearchCatalog.search(.vehicle(.model(model, year: 2022))).listingIDs == ["ioniq-5"])
+    }
+
+    @Test func selectingAllRestoresTheFullCatalog() {
+        #expect(VehicleSearchCatalog.search(.vehicle(.all)) == VehicleSearchCatalog.search(.all))
+    }
+
     // 인자를 여러 개 주면 같은 테스트가 검색어마다 한 번씩 실행됩니다.
     @Test(arguments: ["아이오닉", "현대", " 현대   아이오닉5\n"])
     func findsIoniqByModelOrManufacturer(_ input: String) throws {
@@ -46,5 +64,13 @@ struct VehicleSearchTests {
         }
         #expect(listings.map(\.id) == ["ioniq-5", "ev6"])
         #expect(listings.count == VehicleSearchCatalog.listingCount)
+    }
+}
+
+private extension VehicleSearchOutcome {
+    // nil은 차종 불일치, 빈 배열은 조회 성공 0건입니다.
+    var listingIDs: [String]? {
+        guard case .listings(let listings) = self else { return nil }
+        return listings.map(\.id)
     }
 }

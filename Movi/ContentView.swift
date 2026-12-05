@@ -9,6 +9,7 @@ struct ContentView: View {
     // 매물 배열 뒤의 ?는 옵셔널입니다. nil이면 결과 화면에서 직접 조회하고, 빈 배열이면 조회 결과가 0건입니다.
     private enum Route: Hashable {
         case keyword
+        case vehiclePicker(VehiclePickerView.Step)
         case results(request: VehicleSearchRequest, listings: [VehicleListing]?)
     }
 
@@ -17,6 +18,11 @@ struct ContentView: View {
     @State private var path: [Route] = []
     // 검색어는 부모 화면에 보관해 결과에서 돌아와도 기존 입력을 수정할 수 있게 합니다.
     @State private var keyword = ""
+    // 확정한 차종만 저장합니다. 선택 화면의 중간 단계는 path에만 남습니다.
+    @State private var vehicleSelection: VehicleSelection = .all
+
+    @State private var purchase = PurchaseConditions()
+    @State private var editingConditions = false
 
     // 화면에 공통 조회 함수를 전달합니다. 실제 API에 연결할 때 이곳에서 조회 구현을 교체합니다.
     @Sendable
@@ -31,12 +37,20 @@ struct ContentView: View {
         // $path는 배열을 읽고 쓸 수 있는 Binding입니다. SwiftUI와 이 화면이 같은 경로를 공유합니다.
         NavigationStack(path: $path) {
             VehicleSearchStartView(
-                resultCount: VehicleSearchCatalog.listingCount,
+                resultCount: VehicleSearchCatalog.listings(for: vehicleSelection, purchase: purchase).count,
+                vehicleSelection: vehicleSelection,
                 onSearchKeyword: {
                     keyword = ""
                     path.append(.keyword)
                 },
-                onShowResults: { path.append(.results(request: .all, listings: nil)) }
+                purchase: purchase,
+                onConditions: { editingConditions = true },
+                onSelectModel: { path.append(.vehiclePicker(.manufacturer)) },
+                onReset: { vehicleSelection = .all; purchase = PurchaseConditions() },
+                onShowResults: {
+                    let request = selectedRequest
+                    path.append(.results(request: request, listings: nil))
+                }
             )
             .toolbar(.hidden, for: .navigationBar)
             .navigationDestination(for: Route.self) { route in
@@ -44,12 +58,37 @@ struct ContentView: View {
                     .toolbar(.hidden, for: .navigationBar)
             }
         }
+        .fullScreenCover(isPresented: $editingConditions) {
+            PurchaseEditorView(initial: purchase, onClose: { editingConditions = false }) { updated in
+                purchase = updated
+                editingConditions = false
+                if case .results = path.last {
+                    path = [.results(request: selectedRequest, listings: nil)]
+                }
+            }
+        }
+    }
+
+    private var selectedRequest: VehicleSearchRequest {
+        if purchase != PurchaseConditions() { return .filtered(vehicleSelection, purchase) }
+        return vehicleSelection == .all ? .all : .vehicle(vehicleSelection)
     }
 
     // @ViewBuilder는 분기마다 서로 다른 뷰를 반환할 수 있게 합니다.
     @ViewBuilder
     private func destination(_ route: Route) -> some View {
         switch route {
+        case .vehiclePicker(let step):
+            VehiclePickerView(
+                step: step,
+                onBack: goBack,
+                onClose: { path.removeAll() },
+                onNext: { path.append(.vehiclePicker($0)) },
+                onSelect: { selection in
+                    vehicleSelection = selection
+                    path.removeAll()
+                }
+            )
         case .keyword:
             VehicleKeywordSearchView(
                 // 자식 화면의 @Binding에 $keyword를 넘겨 두 화면이 같은 문자열을 쓰도록 합니다.
@@ -66,11 +105,14 @@ struct ContentView: View {
             ListingSearchView(
                 request: request,
                 initialListings: listings,
+                onEditConditions: { editingConditions = true },
                 loadListings: Self.loadListings,
                 onBack: goBack,
                 // 결과가 0건일 때 조건을 초기화하면 검색어를 지우고 전체 목록으로 진입합니다.
                 onReset: {
                     keyword = ""
+                    vehicleSelection = .all
+                    purchase = PurchaseConditions()
                     path = [.results(request: .all, listings: nil)]
                 }
             )

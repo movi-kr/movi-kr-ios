@@ -5,6 +5,7 @@ struct ListingSearchView: View {
     let request: VehicleSearchRequest
     // 검색어 입력 화면이 조회를 마쳤다면 그 결과를 그대로 받습니다. 최초 조회가 필요한 경우 nil을 받습니다.
     let initialListings: [VehicleListing]?
+    let onEditConditions: () -> Void
     let loadListings: VehicleSearchLoader
     // 이동과 조건 초기화는 부모가 정한 함수로 요청합니다. 결과 화면은 언제 호출할지만 정합니다.
     let onBack: () -> Void
@@ -97,7 +98,7 @@ struct ListingSearchView: View {
         // 하단 막대의 16pt 여백을 기기 프레임 끝 기준으로 계산하도록 합니다.
         .ignoresSafeArea(.container, edges: .bottom)
         .background(AppColors.canvas.ignoresSafeArea())
-        .task(id: attempt) {
+        .task(id: ReloadKey(request: request, attempt: attempt)) {
             guard initialListings == nil else { return }
             await load()
         }
@@ -112,6 +113,7 @@ struct ListingSearchView: View {
                         .buttonStyle(.plain)
                         .accessibilityHint("검색어 입력 화면으로 돌아갑니다")
                 } else {
+                    ListingFilterButton(action: onEditConditions)
                     conditionChip
                 }
             }
@@ -151,18 +153,7 @@ struct ListingSearchView: View {
                 Text("조건에 맞는 매물이 없어요")
                     .font(AppTypography.itemTitle)
                     .foregroundStyle(AppColors.textPrimary)
-                Button(action: onReset) {
-                    Text("조건 초기화")
-                        .font(AppTypography.caption)
-                        .foregroundStyle(AppColors.textPrimary)
-                        .padding(.horizontal, AppSpacing.compact)
-                        .frame(minHeight: 32)
-                        .background(AppColors.card, in: Capsule())
-                        .overlay { Capsule().strokeBorder(AppColors.borderSubtle) }
-                        .frame(minHeight: AppControlSize.minimumTapTarget)
-                        .contentShape(Rectangle())
-                }
-                .buttonStyle(.plain)
+                ListingConditionResetButton(action: onReset)
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .containerRelativeFrame(.vertical)
@@ -170,6 +161,11 @@ struct ListingSearchView: View {
     }
 
     // 조회 시작 때 상태를 초기화합니다. 결과를 받은 뒤 취소 여부를 확인하고 화면을 갱신합니다.
+    private struct ReloadKey: Equatable {
+        let request: VehicleSearchRequest
+        let attempt: Int
+    }
+
     private func load() async {
         state = .loading
         showsFailureToast = false

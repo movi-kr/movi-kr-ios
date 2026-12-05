@@ -87,7 +87,7 @@ struct ListingResultCard: View {
                     Text("차량 정보").font(AppTypography.sectionTitle)
                     detail("주행거리", value: listing.mileage)
                     detail("트림 · 연료", value: listing.trim)
-                    detail("주요 옵션", value: "등록된 정보가 없어요.")
+                    detail("주요 옵션", value: listing.verifiedOptions.isEmpty ? "등록된 정보가 없어요." : PurchaseOptions.names(for: listing.verifiedOptions).joined(separator: ", "))
                     Text("가상 매물 · 차종 예시 이미지")
                         .font(AppTypography.caption)
                         .foregroundStyle(AppColors.textMuted)
