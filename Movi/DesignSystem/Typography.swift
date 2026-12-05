@@ -5,6 +5,7 @@ import SwiftUI
 // Info.plist의 UIAppFonts가 Pretendard 파일을 등록합니다.
 // Font.custom은 PostScript 이름으로 굵기를 선택합니다. relativeTo는 큰 글자 설정의 확대 기준입니다.
 // 주석의 줄높이는 Figma 기준입니다. 이 Font 값은 글꼴·굵기·크기를 지정하며 줄높이는 뷰에서 조정합니다.
+// SwiftUI에서 .font(AppTypography.body)처럼 사용합니다. 부모 뷰에 지정하면 자식 텍스트에 기본값으로 전달됩니다.
 enum AppTypography {
     // 화면 제목 · 24pt / 줄높이 32pt / Bold
     static let screenTitle: Font = .custom("PretendardVariable-Bold", size: 24, relativeTo: .title2)

@@ -3,9 +3,11 @@ import SwiftUI
 // Figma 원본 SVG와 캔버스 크기를 연결합니다.
 // 아이콘의 크기와 버튼의 터치 영역은 별개입니다. 버튼은 AppControlSize.minimumTapTarget을 사용하세요.
 struct AppIcon {
+    // assetName은 Assets.xcassets 안의 이름이고, size는 화면에 그릴 정사각형의 한 변 길이입니다.
     private let assetName: String
     private let size: CGFloat
 
+    // 아이콘 이름과 크기는 이 파일의 static let에서 정합니다. 화면에서는 AppIcon.search.image처럼 가져옵니다.
     private init(_ assetName: String, size: CGFloat) {
         self.assetName = assetName
         self.size = size
@@ -13,7 +15,18 @@ struct AppIcon {
 
     // 버튼 레이블에 글자가 함께 있으면 아이콘에는 accessibilityHidden(true)를 붙일 수 있습니다.
     var image: some View {
+        sizedImage(renderingMode: .original)
+    }
+
+    // 단색 아이콘은 윤곽만 사용해 라이트·다크 모드의 글자색이나 사진 위 글자색을 입힙니다.
+    func tinted(_ color: Color) -> some View {
+        sizedImage(renderingMode: .template)
+            .foregroundStyle(color)
+    }
+
+    private func sizedImage(renderingMode: Image.TemplateRenderingMode) -> some View {
         Image(assetName)
+            .renderingMode(renderingMode)
             .resizable()
             .scaledToFit()
             .frame(width: size, height: size)

@@ -2,6 +2,7 @@ import SwiftUI
 
 // Figma의 색상 이름, 용도, 라이트·다크 값을 함께 적었습니다.
 // 실제 색상과 불투명도는 Assets.xcassets에서 관리하며 SwiftUI가 화면 모드에 맞는 값을 선택합니다.
+// 예를 들어 AppColors.canvas는 화면 배경색입니다. 화면은 용도에 해당하는 이름으로 색을 선택합니다.
 enum AppColors {
     // MARK: - 배경
 
