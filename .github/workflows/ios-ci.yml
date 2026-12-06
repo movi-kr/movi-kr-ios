@@ -1,0 +1,45 @@
+name: iOS CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# 같은 PR이 갱신되면 최신 커밋만 검사합니다.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-test:
+    name: iOS build and tests
+    runs-on: xcode-27
+    timeout-minutes: 25
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Show toolchain
+        run: |
+          xcodebuild -version
+          swift --version
+
+      # 시뮬레이터용 빌드는 서명 인증서나 실행 중인 기기가 필요하지 않습니다.
+      - name: Build Movi for iOS Simulator
+        run: |
+          xcodebuild build \
+            -project Movi.xcodeproj \
+            -scheme Movi \
+            -configuration Debug \
+            -destination 'generic/platform=iOS Simulator' \
+            CODE_SIGNING_ALLOWED=NO
+
+      # 현재 검색·구매 조건 테스트는 Package.swift의 테스트 타깃에 있습니다.
+      - name: Run Swift package tests
+        run: swift test

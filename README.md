@@ -34,3 +34,9 @@ Xcode의 Scheme → Run → Arguments에 `-fail-list` 또는 `-fail-next`를 추
 ## 테스트
 
 프로젝트 루트에서 `swift test`를 실행합니다. [VehicleSearchTests.swift](Tests/VehicleSearchTests/VehicleSearchTests.swift)가 제조사·모델 검색, 공백 입력, 차종 없음과 매물 0건의 구분, 제조사·모델·연식 조건을 검증합니다.
+
+## GitHub Actions CI
+
+[워크플로 파일](.github/workflows/ios-ci.yml)이 포함된 브랜치에서 `main`으로 PR을 열거나 새 커밋을 푸시하면 PR의 **Checks → iOS build and tests**에서 결과를 볼 수 있습니다. `main`에 푸시할 때도 실행됩니다.
+
+Xcode 27.2로 Movi 앱을 iOS 시뮬레이터용으로 빌드한 뒤, `swift test`로 Swift 패키지의 단위 테스트를 실행합니다. 실패한 단계의 로그는 해당 체크에서 확인합니다. 이 검사를 머지 조건으로 쓰려면 첫 실행 후 저장소의 `main` 브랜치 규칙에서 `iOS build and tests`를 필수 상태 검사로 지정하세요.
