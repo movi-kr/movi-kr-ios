@@ -5,7 +5,13 @@ import PackageDescription
 let package = Package(
     name: "MOVISearch",
     targets: [
-        .target(name: "VehicleSearch", path: "Movi/Features/ListingSearch/Domain"),
+        // 기능별 Model과 Data를 앱과 테스트에서 함께 사용합니다. SwiftUI 화면은 앱에서 빌드합니다.
+        .target(
+            name: "VehicleSearch",
+            path: "Movi/Features",
+            exclude: ["ListingSearch/UI", "Listings/UI", "PurchaseFilters/UI", "VehicleSelection/UI"],
+            resources: [.copy("Listings/Fixtures/SampleListings.json")]
+        ),
         .testTarget(name: "VehicleSearchTests", dependencies: ["VehicleSearch"])
     ]
 )
