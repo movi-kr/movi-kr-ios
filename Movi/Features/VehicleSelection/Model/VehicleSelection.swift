@@ -9,6 +9,11 @@ struct VehicleModel: Hashable, Sendable {
     var years: [Int] = []
 
     var fullName: String { "\(manufacturer.rawValue) \(name)" }
+    // 후보 목록에서는 연식을 짧게 요약하고, 선택 화면에서는 같은 years 배열을 펼쳐 보여줍니다.
+    var yearSummary: String {
+        guard let first = years.min(), let last = years.max() else { return "연식 미확인" }
+        return first == last ? "\(first)년식" : "\(first)~\(last)년식"
+    }
 }
 
 // 연식이 nil이면 해당 모델의 모든 연식을 포함합니다.

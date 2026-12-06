@@ -4,21 +4,26 @@
 
 ## 검색 코드를 읽는 순서
 
-| 파일 또는 폴더 | 맡은 일 |
-|---|---|
-| [MyApp.swift](Movi/MyApp.swift) | 앱의 첫 창에서 `MainTabsView`를 엽니다. 네 탭 중 검색 탭이 `ContentView`입니다. |
-| [ContentView.swift](Movi/ContentView.swift) | 검색어와 열린 화면을 기억하고, 각 화면에 매물 조회 함수를 전달합니다. |
-| [ListingSearch/](Movi/Features/ListingSearch/) | 검색 시작, 검색어 입력, 매물 결과 화면이 있습니다. 화면에서 사용하는 버튼과 카드는 `Components/`에 있습니다. |
-| [VehicleSearchCatalog.swift](Movi/Features/ListingSearch/Domain/VehicleSearchCatalog.swift) | 차량 데이터와 검색 규칙을 담습니다. 검색 결과를 화면에 표시하는 방식은 각 화면에서 결정합니다. |
-| [DesignSystem/](Movi/DesignSystem/) | 화면에서 공유하는 색상, 폰트, 간격, 아이콘을 정의합니다. |
+[MyApp.swift](Movi/MyApp.swift)에서 앱을 시작합니다. [MainTabsView.swift](Movi/Navigation/MainTabsView.swift)가 탭을 선택하고, 검색 탭을 열면 [ListingSearchFlow.swift](Movi/Features/ListingSearch/UI/ListingSearchFlow.swift)가 검색어·구매 조건·화면 이동을 관리합니다.
 
-`@State`는 화면이 기억하는 값입니다. `ContentView`의 검색어를 입력 화면에서도 고칠 수 있게 `$keyword`로 전달하면 입력 화면이 `@Binding`으로 같은 값을 읽고 씁니다. 버튼의 동작은 부모 화면이 클로저로 전달합니다.
+| 기능 폴더 | 여기에 있는 코드 |
+|---|---|
+| [ListingSearch](Movi/Features/ListingSearch/) | 검색 시작 화면, 선택한 조건으로 결과를 여는 흐름, 조건을 조합해 매물을 조회하는 규칙 |
+| [VehicleSelection](Movi/Features/VehicleSelection/) | 제조사·모델·연식 타입, 검색어로 모델을 찾는 화면, 제조사부터 차례로 고르는 화면 |
+| [PurchaseFilters](Movi/Features/PurchaseFilters/) | 가격·주행거리·옵션 조건의 정의와 조건을 편집하는 화면 |
+| [Listings](Movi/Features/Listings/) | 매물 한 건의 데이터 구조, 개발용 JSON, 매물 카드·사진·목록·상세 화면 |
+
+예를 들어 모델 검색을 바꾸려면 [VehicleSelection/UI/Keyword](Movi/Features/VehicleSelection/UI/Keyword/)를 엽니다. React의 부모 컴포넌트처럼 `VehicleKeywordSearchView`가 입력과 선택을 연결하고, 자식인 `ModelCandidateList`는 전달받은 후보를 그립니다. 연식 범위를 만드는 규칙은 같은 기능의 [VehicleSelection.swift](Movi/Features/VehicleSelection/Model/VehicleSelection.swift)에 있습니다.
+
+한 기능에서 쓰는 버튼과 카드는 그 화면 옆에 둡니다. 매물 목록과 상세가 함께 쓰는 사진은 [Listings/UI](Movi/Features/Listings/UI/)에 있습니다. 여러 기능에서 쓰는 검색 헤더와 초기화 버튼은 [Shared/SearchUI](Movi/Shared/SearchUI/), 앱 전체의 색상·폰트·간격은 [DesignSystem](Movi/DesignSystem/)에 있습니다.
+
+`@State`는 화면이 기억하는 값입니다. `ListingSearchFlow`가 검색어를 `$keyword`로 전달하면 입력 화면은 `@Binding`으로 같은 값을 읽고 씁니다.
 
 ## UC11 구현과 자료 기준
 
 검색어 입력 → 모델 후보 선택 → 적용한 구매 조건과 함께 조회합니다. 목록은 최초 등록 순서로 20건씩 이어지며 판매 종료 매물은 신규 검색에서 제외합니다. ‘간단히 보기’에서 ‘차량 상세 보기’를 누르면 같은 매물 ID의 정보를 엽니다. 홈·비교·마이페이지에는 탭 이동을 확인할 수 있는 로컬 화면이 있습니다.
 
-- [SampleListings.json](Movi/Features/ListingSearch/Domain/SampleListings.json)은 17개 차종의 가상 매물 27건입니다. 판매 종료 1건을 제외한 기본 검색 결과는 26건입니다. 연식·트림·주행거리·장착 옵션·판매 상태·가격은 개발용 조합입니다. 표기용 문자열과 필터 모두 같은 원 단위 정수 `cashWon`을 읽습니다.
+- [SampleListings.json](Movi/Features/Listings/Fixtures/SampleListings.json)은 17개 차종의 가상 매물 27건입니다. 판매 종료 1건을 제외한 기본 검색 결과는 26건입니다. 연식·트림·주행거리·장착 옵션·판매 상태·가격은 개발용 조합입니다. 표기용 문자열과 필터 모두 같은 원 단위 정수 `cashWon`을 읽습니다.
 - 제조사와 모델명은 공식 차종 목록을 참고했습니다. [현대자동차 모델](https://www.hyundai.com/kr/ko/e/menu-list) · [기아 승용](https://www.kia.com/kr/vehicles/sedan) · [기아 RV](https://www.kia.com/kr/vehicles/rv) · [기아 전기차](https://www.kia.com/kr/vehicles/ev)
 - 아이오닉 5와 EV6는 기존 디자인 에셋을 사용합니다. 추가된 사진은 차종 대표 사진이며 촬영 차량의 연식·트림·색상은 개발용 매물과 다를 수 있습니다. 원본, 촬영자, 라이선스, 변환 내역은 앱 리소스에 보관합니다. [사진 출처](Movi/Resources/PhotoCredits.txt)
 - 기획서의 F03·F04는 서버의 수동·CSV 등록, 행 단위 충돌 처리와 가격·판매 상태 이력을 다룹니다. 현재 iOS 목록·상세는 번들 안의 고정 데이터로 동작합니다. 서버 연동 후 상세 진입 사이의 가격 변경·종료·삭제 및 복귀 재조회 검증이 필요합니다.

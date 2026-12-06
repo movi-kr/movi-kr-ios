@@ -34,6 +34,9 @@ enum AppTypography {
     // 연식·주행거리 같은 보조 정보 · 13pt / 줄높이 20pt / Regular
     static let detail: Font = .custom("PretendardVariable-Regular", size: 13, relativeTo: .footnote)
 
+    // 검색 후보 행의 연식 · 14pt Regular
+    static let modelYear: Font = .custom("PretendardVariable-Regular", size: 14, relativeTo: .callout)
+
     // 짧은 보조 레이블과 단위 · 12pt / 줄높이 18pt / Medium
     static let caption: Font = .custom("PretendardVariable-Medium", size: 12, relativeTo: .caption)
 }

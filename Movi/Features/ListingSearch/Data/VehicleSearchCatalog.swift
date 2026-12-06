@@ -54,14 +54,15 @@ enum VehicleSearchCatalog {
     // static을 붙여 카탈로그 객체를 따로 만들지 않고 타입 이름으로 접근합니다.
     static var listingCount: Int { listings.count }
 
-    // Figma의 선택 목록입니다. 세부 연식은 시안에서 확인한 두 모델에만 제공합니다.
+    // Figma의 선택 목록입니다. 시안에 명시된 연식과 등록 매물의 연식을 합쳐 두 진입 경로가 공유합니다.
     private static let modelCatalog: [VehicleModel] =
         [
-            VehicleModel(manufacturer: .hyundai, name: "아이오닉 5", years: [2023, 2022])
+            VehicleModel(manufacturer: .hyundai, name: "아이오닉 5", years: [2024, 2023, 2022])
         ]
-        + ["투싼", "쏘나타", "싼타페", "아이오닉 6", "아반떼", "그랜저", "코나"].map {
+        + ["투싼", "쏘나타", "싼타페", "아반떼", "그랜저", "코나"].map {
             VehicleModel(manufacturer: .hyundai, name: $0)
         } + [
+            VehicleModel(manufacturer: .hyundai, name: "아이오닉 6", years: [2024, 2023]),
             VehicleModel(manufacturer: .kia, name: "EV6", years: [2024, 2023])
         ]
         + ["EV3", "K5", "스포티지", "쏘렌토", "카니발", "EV9", "셀토스", "K8"].map {
@@ -121,7 +122,8 @@ enum VehicleSearchCatalog {
     static func candidates(for input: String) -> [VehicleModel] {
         let query = normalized(input)
         guard !query.isEmpty else { return [] }
-        return modelCatalog.filter { normalized($0.fullName).contains(query) }
+        return VehicleManufacturer.allCases.flatMap { models(for: $0) }
+            .filter { normalized($0.fullName).contains(query) }
     }
 
     private static func matches(_ query: String, manufacturer: String, model: String) -> Bool {

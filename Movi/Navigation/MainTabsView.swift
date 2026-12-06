@@ -16,7 +16,7 @@ struct MainTabsView: View {
         VStack(spacing: 0) {
             // 검색 화면을 같은 자리에 유지해 탭을 다녀와도 검색 조건과 스크롤 위치를 보관합니다.
             ZStack {
-                ContentView()
+                ListingSearchFlow()
                     .opacity(tab == .search ? 1 : 0)
                     .accessibilityHidden(tab != .search)
                     .allowsHitTesting(tab == .search)

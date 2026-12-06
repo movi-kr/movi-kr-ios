@@ -25,26 +25,7 @@ struct VehicleKeywordSearchView: View {
                     searchField
                     if !isComposing && !keyword.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
                         SearchChoices(operation: "candidates", name: "모델 목록") {
-                            if candidates.isEmpty {
-                                Text("일치하는 모델이 없어요")
-                                    .foregroundStyle(AppColors.textSecondary)
-                            }
-                            ForEach(candidates, id: \.fullName) { model in
-                                Button {
-                                    onSelect(model)
-                                } label: {
-                                    HStack {
-                                        Text(model.fullName)
-                                        Spacer()
-                                        AppIcon.next.tinted(AppColors.textSecondary)
-                                    }
-                                    .padding(.horizontal, AppSpacing.medium)
-                                    .frame(minHeight: 48)
-                                    .background(
-                                        AppColors.card, in: .rect(cornerRadius: AppCornerRadius.compact))
-                                }
-                                .buttonStyle(.plain)
-                            }
+                            ModelCandidateList(models: candidates, onSelect: onSelect)
                         }
                         .id(keyword)
                     }

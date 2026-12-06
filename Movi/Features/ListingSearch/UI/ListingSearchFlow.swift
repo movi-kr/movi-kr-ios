@@ -4,7 +4,7 @@ import SwiftUI
 // 앱 시작 → 검색 시작 → 검색어 입력 → 매물 결과 순서로 화면을 연결합니다.
 // 검색 시작의 매물 검색 버튼을 누르면 검색어 입력을 건너뛰고 전체 결과를 엽니다.
 // struct는 화면을 만드는 타입이고, View를 채택하면 body에 화면 구성을 정의합니다.
-struct ContentView: View {
+struct ListingSearchFlow: View {
     // 경로에는 조회 조건이나 매물 ID를 담습니다. 화면은 그 값으로 데이터를 조회합니다.
     private enum Route: Hashable {
         case conditions
@@ -131,10 +131,10 @@ struct ContentView: View {
 // 같은 화면을 Xcode Canvas에서 라이트와 다크로 각각 확인합니다.
 // 아래의 화면 모드 설정은 각 프리뷰에만 적용됩니다.
 #Preview("MOVI 라이트") {
-    ContentView()
+    ListingSearchFlow()
         .preferredColorScheme(.light)
 }
 #Preview("MOVI 다크") {
-    ContentView()
+    ListingSearchFlow()
         .preferredColorScheme(.dark)
 }

@@ -13,7 +13,7 @@ struct VehicleSearchTests {
     @Test func selectionDistinguishesAllYearsFromAnEmptyYear() throws {
         let model = try #require(VehicleSearchCatalog.models(for: .hyundai).first)
         #expect(model.name == "아이오닉 5")
-        #expect(model.years == [2023, 2022])
+        #expect(model.years == [2024, 2023, 2022])
         #expect(VehicleSearchCatalog.search(.vehicle(.model(model, year: nil))).listingIDs == ["ioniq-5"])
         #expect(VehicleSearchCatalog.search(.vehicle(.model(model, year: 2023))).listingIDs == [])
         #expect(VehicleSearchCatalog.search(.vehicle(.model(model, year: 2022))).listingIDs == ["ioniq-5"])
@@ -80,6 +80,13 @@ struct VehicleSearchTests {
         let ids = (first.items + second.items).map(\.id)
         #expect(Set(ids).count == first.total)
         #expect(ids == VehicleSearchCatalog.listings(for: .all).map(\.id))
+    }
+
+    @Test func candidateYearsMatchTheDesignAndHandleMissingYears() {
+        let models = VehicleSearchCatalog.candidates(for: "아이오닉")
+        #expect(models.map(\.yearSummary) == ["2022~2024년식", "2023~2024년식"])
+        #expect(VehicleModel(manufacturer: .kia, name: "K5", years: [2021]).yearSummary == "2021년식")
+        #expect(VehicleModel(manufacturer: .kia, name: "K5").yearSummary == "연식 미확인")
     }
 
     @Test func candidatesAndCashPrice() {
