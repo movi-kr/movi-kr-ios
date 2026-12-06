@@ -7,7 +7,10 @@ struct PurchaseEditorView: View {
     let onClose: () -> Void
     let onApply: (PurchaseConditions) -> Void
 
-    init(initial: PurchaseConditions, onClose: @escaping () -> Void, onApply: @escaping (PurchaseConditions) -> Void) {
+    init(
+        initial: PurchaseConditions, onClose: @escaping () -> Void,
+        onApply: @escaping (PurchaseConditions) -> Void
+    ) {
         _draft = State(initialValue: initial)
         self.onClose = onClose
         self.onApply = onApply
@@ -44,17 +47,28 @@ struct PurchaseEditorView: View {
                                 Button("전체 해제") { draft = PurchaseConditions() }
                                     .font(AppTypography.detail).foregroundStyle(AppColors.actionText)
                             }.frame(minHeight: 44)
-                            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: 3), spacing: 8) {
+                            LazyVGrid(
+                                columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: 3),
+                                spacing: 8
+                            ) {
                                 ForEach(["전체", "휘발유", "디젤", "하이브리드", "전기", "LPG"], id: \.self) { fuel in
                                     let selected = draft.fuel == fuel
-                                    Button { draft.fuel = fuel } label: {
+                                    Button {
+                                        draft.fuel = fuel
+                                    } label: {
                                         HStack(spacing: 4) {
                                             if selected { AppIcon.check.tinted(AppColors.actionText) }
                                             Text(fuel)
                                         }
                                         .frame(maxWidth: .infinity, minHeight: 44)
-                                        .background(selected ? AppColors.selectionSurface : AppColors.card, in: Capsule())
-                                        .overlay { Capsule().strokeBorder(selected ? AppColors.actionPrimary : AppColors.borderSubtle) }
+                                        .background(
+                                            selected ? AppColors.selectionSurface : AppColors.card,
+                                            in: Capsule()
+                                        )
+                                        .overlay {
+                                            Capsule().strokeBorder(
+                                                selected ? AppColors.actionPrimary : AppColors.borderSubtle)
+                                        }
                                     }
                                     .accessibilityAddTraits(selected ? .isSelected : [])
                                 }
@@ -64,7 +78,9 @@ struct PurchaseEditorView: View {
                         VStack(alignment: .leading, spacing: 8) {
                             Text("옵션").font(AppTypography.sectionTitle)
                             Text("고른 옵션이 모두 있는 매물을 찾아요.").font(AppTypography.detail)
-                            Button { editingOptions = true } label: {
+                            Button {
+                                editingOptions = true
+                            } label: {
                                 HStack {
                                     Text("옵션 목록 보기").font(AppTypography.itemTitle)
                                     Spacer()
@@ -72,7 +88,10 @@ struct PurchaseEditorView: View {
                                     AppIcon.next.tinted(AppColors.textPrimary)
                                 }.padding(.horizontal, 12).frame(minHeight: 48)
                                     .background(AppColors.card, in: .rect(cornerRadius: 12))
-                                    .overlay { RoundedRectangle(cornerRadius: 12).strokeBorder(AppColors.borderControl) }
+                                    .overlay {
+                                        RoundedRectangle(cornerRadius: 12).strokeBorder(
+                                            AppColors.borderControl)
+                                    }
                             }
                         }
                         PurchaseRangeFields(title: "현금 예산", budget: true, range: $draft.budget)
@@ -117,7 +136,11 @@ private struct PurchaseRangeFields: View {
                 Text(budget ? "만 원" : "km").font(AppTypography.caption)
             }.padding(.horizontal, 12).frame(minHeight: 44)
                 .background(AppColors.card, in: .rect(cornerRadius: 16))
-                .overlay { RoundedRectangle(cornerRadius: 16).strokeBorder(range.error(budget: budget) == nil ? AppColors.borderControl : AppColors.statusErrorText) }
+                .overlay {
+                    RoundedRectangle(cornerRadius: 16).strokeBorder(
+                        range.error(budget: budget) == nil
+                            ? AppColors.borderControl : AppColors.statusErrorText)
+                }
         }
     }
 }
@@ -134,9 +157,10 @@ struct PurchaseFooter: View {
                 Text(title).font(AppTypography.itemTitle)
                     .foregroundStyle(enabled ? AppColors.actionOnPrimary : AppColors.textDisabled)
                     .frame(maxWidth: .infinity, minHeight: 52)
-                    .background(enabled ? AppColors.actionPrimary : AppColors.surfaceDisabled, in: .rect(cornerRadius: rounded ? 26 : 12))
+                    .background(
+                        enabled ? AppColors.actionPrimary : AppColors.surfaceDisabled,
+                        in: .rect(cornerRadius: rounded ? 26 : 12))
             }.buttonStyle(.plain).disabled(!enabled)
-            VehicleSearchDock()
         }.padding(.horizontal, 24).padding(.vertical, 16)
     }
 }

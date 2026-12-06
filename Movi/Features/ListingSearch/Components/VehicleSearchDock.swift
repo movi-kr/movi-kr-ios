@@ -1,36 +1,58 @@
 import SwiftUI
 
-// 검색 화면 하단에 고정되는 공통 막대입니다. 현재 검색 선택 표시와 각 탭 아이콘을 그립니다.
-struct VehicleSearchDock: View {
-    var body: some View {
-        // 현재 구현된 검색 진입 화면의 선택 상태를 보여줍니다.
-        HStack(spacing: 0) {
-            item(.tabHome, label: "홈")
-            item(.tabSearch, label: "검색", isSelected: true)
-            item(.tabCompare, label: "비교")
-            item(.tabProfile, label: "마이페이지")
+enum MainTab: String, CaseIterable {
+    case home = "홈"
+    case search = "검색"
+    case compare = "비교"
+    case profile = "마이페이지"
+
+    var icon: AppIcon {
+        switch self {
+        case .home: .tabHome
+        case .search: .tabSearch
+        case .compare: .tabCompare
+        case .profile: .tabProfile
         }
-        // 5pt는 막대 테두리와 탭 사이 내부 여백입니다. 화면 끝과의 간격은 막대를 배치하는 화면이 정합니다.
+    }
+}
+
+// 하나의 선택 캡슐이 탭 사이를 이동합니다. 키보드나 VoiceOver로도 같은 버튼을 누를 수 있습니다.
+struct VehicleSearchDock: View {
+    @Binding var selection: MainTab
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Namespace private var indicator
+
+    var body: some View {
+        HStack(spacing: 0) {
+            ForEach(MainTab.allCases, id: \.self) { tab in
+                let selected = tab == selection
+                Button {
+                    selection = tab
+                } label: {
+                    ZStack {
+                        if selected {
+                            Capsule()
+                                .fill(AppColors.dockSelected)
+                                .matchedGeometryEffect(id: "selected-tab", in: indicator)
+                                .frame(maxWidth: 60, maxHeight: 42)
+                        }
+                        tab.icon.image
+                            .scaleEffect(selected && !reduceMotion ? 1.08 : 1)
+                    }
+                    .frame(maxWidth: .infinity, minHeight: 46)
+                    .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(tab.rawValue)
+                .accessibilityAddTraits(selected ? .isSelected : [])
+            }
+        }
         .padding(5)
         .frame(height: 56)
-        .background {
-            Capsule()
-                .fill(AppColors.dockSmoke)
-                .background(.ultraThinMaterial, in: Capsule())
-        }
-        .overlay {
-            Capsule().strokeBorder(AppColors.dockRim, lineWidth: 1)
-        }
-        .shadow(color: Color(red: 15 / 255, green: 18 / 255, blue: 38 / 255).opacity(0.18), radius: 16, y: 5)
-    }
-
-    // 각 탭은 같은 크기의 칸을 공유합니다. 선택된 탭만 배경과 VoiceOver 선택 상태를 적용합니다.
-    private func item(_ icon: AppIcon, label: String, isSelected: Bool = false) -> some View {
-        icon.image
-            .frame(width: 60, height: 42)
-            .background(isSelected ? AppColors.dockSelected : .clear, in: Capsule())
-            .frame(maxWidth: .infinity, minHeight: 46)
-            .accessibilityLabel(label)
-            .accessibilityAddTraits(isSelected ? .isSelected : [])
+        .background(AppColors.dockSmoke, in: Capsule())
+        .background(.ultraThinMaterial, in: Capsule())
+        .overlay { Capsule().strokeBorder(AppColors.dockRim) }
+        .shadow(color: .black.opacity(0.18), radius: 16, y: 5)
+        .animation(reduceMotion ? nil : .spring(response: 0.38, dampingFraction: 0.76), value: selection)
     }
 }

@@ -44,7 +44,6 @@ struct VehicleSearchStartView: View {
                 // 접근성 식별자로 UI 테스트에서 버튼 문구에 의존하지 않고 이 요소를 찾을 수 있습니다.
                 .accessibilityIdentifier("vehicle-search-show-results")
 
-                VehicleSearchDock()
             }
             .padding(.horizontal, AppSpacing.large)
             .padding(.bottom, AppSpacing.medium)

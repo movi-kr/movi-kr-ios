@@ -5,7 +5,7 @@ import PackageDescription
 let package = Package(
     name: "MOVISearch",
     targets: [
-        .target(name: "VehicleSearch", path: "Movi/Features/ListingSearch/Domain"),
+        .target(name: "VehicleSearch", path: "Movi/Features/ListingSearch/Domain", resources: [.copy("SampleListings.json")]),
         .testTarget(name: "VehicleSearchTests", dependencies: ["VehicleSearch"])
     ]
 )

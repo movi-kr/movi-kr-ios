@@ -5,7 +5,9 @@ import Testing
 struct VehicleSearchTests {
     @Test func manufacturerSelectionIncludesOnlyItsListings() {
         let selection = VehicleSelection.manufacturer(.hyundai)
-        #expect(VehicleSearchCatalog.search(.vehicle(selection)).listingIDs == ["ioniq-5"])
+        let rows = VehicleSearchCatalog.listings(for: selection)
+        #expect(rows.contains { $0.id == "ioniq-5" })
+        #expect(rows.allSatisfy { $0.manufacturer == "현대" })
     }
 
     @Test func selectionDistinguishesAllYearsFromAnEmptyYear() throws {
@@ -31,7 +33,8 @@ struct VehicleSearchTests {
             Issue.record("아이오닉 매물이 있어야 합니다.")
             return
         }
-        #expect(listings.map(\.id) == ["ioniq-5"])
+        #expect(listings.contains { $0.id == "ioniq-5" })
+        #expect(listings.allSatisfy { $0.manufacturer == "현대" })
     }
 
     // 영문 대소문자와 글자 너비가 달라도 같은 모델을 찾는지 검사합니다.
@@ -42,7 +45,8 @@ struct VehicleSearchTests {
             Issue.record("EV6 매물이 있어야 합니다.")
             return
         }
-        #expect(listings.map(\.id) == ["ev6"])
+        #expect(listings.contains { $0.id == "ev6" })
+        #expect(listings.allSatisfy { $0.manufacturer == "기아" })
     }
 
     // 공백으로는 검색 요청이 생성되지 않아야 합니다.
@@ -53,7 +57,38 @@ struct VehicleSearchTests {
     // 존재하지 않는 차종과 존재하지만 매물이 없는 차종을 별개의 결과로 확인합니다.
     @Test func unknownModelAndKnownModelWithNoListingsAreDifferent() {
         #expect(VehicleSearchCatalog.search(.keyword("아이오닉 99")) == .noMatchingModel)
-        #expect(VehicleSearchCatalog.search(.keyword("아이오닉 6")) == .listings([]))
+        let model = VehicleModel(manufacturer: .hyundai, name: "아이오닉 5")
+        #expect(VehicleSearchCatalog.search(.vehicle(.model(model, year: 2010))) == .listings([]))
+    }
+
+    #if DEBUG
+    @Test func retryKeepsTheNextPageAvailable() async throws {
+        let response = MockSearchResponse(arguments: ["-fail-next"])
+        await #expect(throws: (any Error).self) { try await response.wait(for: "next") }
+        try await response.wait(for: "next")
+        let page = VehicleSearchCatalog.page(for: .all, offset: 20)
+        #expect(!page.items.isEmpty)
+    }
+    #endif
+
+    @Test func pagesCoverAllSearchableListingsOnce() {
+        let first = VehicleSearchCatalog.page(for: .all, offset: 0)
+        #expect(first.items.count == 20)
+        #expect(first.nextOffset == 20)
+        let second = VehicleSearchCatalog.page(for: .all, offset: 20)
+        #expect(second.nextOffset == nil)
+        let ids = (first.items + second.items).map(\.id)
+        #expect(Set(ids).count == first.total)
+        #expect(ids == VehicleSearchCatalog.listings(for: .all).map(\.id))
+    }
+
+    @Test func candidatesAndCashPrice() {
+        #expect(VehicleSearchCatalog.candidates(for: "ＥＶ６").map(\.name) == ["EV6"])
+        #expect(VehicleSearchCatalog.candidates(for: "  ").isEmpty)
+        let rows = VehicleSearchCatalog.listings(for: .all)
+        #expect(rows.first { $0.id == "ev6" }?.price == "2,680만 원")
+        #expect(rows.allSatisfy { $0.cashWon != nil && $0.imageName != nil })
+        #expect(rows.allSatisfy { !$0.verifiedOptions.isEmpty && !$0.generation.isEmpty && $0.checkedAt != nil })
     }
 
     // 전체 조회의 매물 수가 시작 화면 버튼에 전달되는 수와 같은지 확인합니다.
@@ -62,7 +97,7 @@ struct VehicleSearchTests {
             Issue.record("전체 매물이 있어야 합니다.")
             return
         }
-        #expect(listings.map(\.id) == ["ioniq-5", "ev6"])
+        #expect(listings.allSatisfy { $0.status != .sold })
         #expect(listings.count == VehicleSearchCatalog.listingCount)
     }
 }

@@ -12,7 +12,9 @@ struct PurchaseConditionTests {
         #expect(VehicleSearchCatalog.listings(for: .manufacturer(.kia), purchase: conditions).isEmpty)
         conditions.mileage = PurchaseRange()
         conditions.budget = PurchaseRange(maximum: "3000")
-        #expect(VehicleSearchCatalog.listings(for: .all, purchase: conditions).count == 1)
+        let matches = VehicleSearchCatalog.listings(for: .all, purchase: conditions)
+        #expect(matches.contains { $0.id == "ev6" })
+        #expect(matches.allSatisfy { ($0.cashWon ?? Int.max) <= 30_000_000 })
     }
 
     @Test func invalidNumbersBlockApply() {
@@ -27,13 +29,15 @@ struct PurchaseConditionTests {
     @Test func onlyVerifiedOptionsMatch() {
         var purchase = PurchaseConditions()
         purchase.options = ["rear_camera"]
-        #expect(VehicleSearchCatalog.listings(for: .all, purchase: purchase).count == 2)
+        #expect(VehicleSearchCatalog.listings(for: .all, purchase: purchase).contains { $0.id == "ev6" })
         purchase.options.insert("seat_heat")
-        #expect(VehicleSearchCatalog.listings(for: .all, purchase: purchase).count == 1)
+        let both = VehicleSearchCatalog.listings(for: .all, purchase: purchase)
+        #expect(both.contains { $0.id == "ioniq-5" })
+        #expect(!both.contains { $0.id == "ev6" })
         purchase.options.insert("surround_view")
         #expect(VehicleSearchCatalog.listings(for: .all, purchase: purchase).isEmpty)
         #expect(Set(PurchaseOptions.groups.flatMap(\.items).map(\.id)).count == 64)
-        purchase = PurchaseConditions(fuel: "디젤")
+        purchase = PurchaseConditions(fuel: "디젤", options: ["surround_view"])
         #expect(VehicleSearchCatalog.search(.filtered(.all, purchase)) == .listings([]))
     }
 }

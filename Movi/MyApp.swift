@@ -6,7 +6,7 @@ import SwiftUI
     var body: some Scene {
         // WindowGroup은 앱의 창을 만들고 그 안에 첫 화면을 표시합니다.
         WindowGroup {
-            ContentView()
+            MainTabsView()
         }
     }
 }

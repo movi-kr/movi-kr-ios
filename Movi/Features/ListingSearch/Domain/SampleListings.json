@@ -1,0 +1,550 @@
+[
+  {
+    "id": "ioniq-5",
+    "manufacturer": "현대",
+    "model": "아이오닉 5",
+    "year": 2022,
+    "fuel": "전기",
+    "trim": "롱레인지 프레스티지",
+    "distanceKM": 46200,
+    "cashWon": 26800000,
+    "status": "판매 중",
+    "verifiedOptions": [
+      "rear_camera",
+      "seat_heat"
+    ],
+    "registeredAt": "2026-11-28T09:00:00+09:00",
+    "checkedAt": "2026-11-28T09:00:00+09:00",
+    "imageName": "ListingIoniq5",
+    "generation": "1세대 (NE)"
+  },
+  {
+    "id": "ev6",
+    "manufacturer": "기아",
+    "model": "EV6",
+    "year": 2023,
+    "fuel": "전기",
+    "trim": "롱레인지 에어",
+    "distanceKM": 28400,
+    "cashWon": 26800000,
+    "status": "판매 중",
+    "verifiedOptions": [
+      "rear_camera"
+    ],
+    "registeredAt": "2026-11-27T09:00:00+09:00",
+    "checkedAt": "2026-11-28T09:00:00+09:00",
+    "imageName": "ListingEV6",
+    "generation": "1세대 (CV)"
+  },
+  {
+    "id": "tucson",
+    "manufacturer": "현대",
+    "model": "투싼",
+    "year": 2022,
+    "fuel": "디젤",
+    "trim": "모던",
+    "distanceKM": 62100,
+    "cashWon": 20800000,
+    "status": "판매 중",
+    "verifiedOptions": [
+      "rear_camera",
+      "navigation"
+    ],
+    "registeredAt": "2026-11-26T09:00:00+09:00",
+    "checkedAt": "2026-11-28T09:00:00+09:00",
+    "generation": "4세대 (NX4)",
+    "imageName": "ListingTucson",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Hyundai_Tucson_1.6_T-GDI_PHEV_Prime_(IV)_%E2%80%93_f_05072025.jpg"
+  },
+  {
+    "id": "kona",
+    "manufacturer": "현대",
+    "model": "코나",
+    "year": 2023,
+    "fuel": "휘발유",
+    "trim": "모던",
+    "distanceKM": 32000,
+    "cashWon": 21300000,
+    "status": "판매 중",
+    "verifiedOptions": [
+      "rear_camera",
+      "seat_heat",
+      "tpms"
+    ],
+    "registeredAt": "2026-11-25T09:00:00+09:00",
+    "checkedAt": "2026-11-28T09:00:00+09:00",
+    "generation": "2세대 (SX2)",
+    "imageName": "ListingKona",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Hyundai_Kona_N_Line_(SX2)_DSC_8250.jpg"
+  },
+  {
+    "id": "avante",
+    "manufacturer": "현대",
+    "model": "아반떼",
+    "year": 2021,
+    "fuel": "휘발유",
+    "trim": "스마트",
+    "distanceKM": 67500,
+    "cashWon": 14200000,
+    "status": "판매 중",
+    "verifiedOptions": [
+      "rear_camera",
+      "smart_key"
+    ],
+    "registeredAt": "2026-11-24T09:00:00+09:00",
+    "checkedAt": "2026-11-28T09:00:00+09:00",
+    "generation": "7세대 (CN7)",
+    "imageName": "ListingAvante",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:2023_Hyundai_Elantra_Limited_in_Silver,_front_left,_04-04-2026.jpg"
+  },
+  {
+    "id": "sonata",
+    "manufacturer": "현대",
+    "model": "쏘나타",
+    "year": 2021,
+    "fuel": "LPG",
+    "trim": "프리미엄",
+    "distanceKM": 73100,
+    "cashWon": 15900000,
+    "status": "판매 중",
+    "verifiedOptions": [
+      "rear_camera",
+      "bluetooth"
+    ],
+    "registeredAt": "2026-11-23T09:00:00+09:00",
+    "checkedAt": "2026-11-28T09:00:00+09:00",
+    "generation": "8세대 (DN8)",
+    "imageName": "ListingSonata",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:2024_Hyundai_Sonata_SEL,_front_right.jpg"
+  },
+  {
+    "id": "grandeur",
+    "manufacturer": "현대",
+    "model": "그랜저",
+    "year": 2023,
+    "fuel": "하이브리드",
+    "trim": "프리미엄",
+    "distanceKM": 41500,
+    "cashWon": 31800000,
+    "status": "판매 중",
+    "verifiedOptions": [
+      "rear_camera",
+      "seat_heat",
+      "navigation"
+    ],
+    "registeredAt": "2026-11-22T09:00:00+09:00",
+    "checkedAt": "2026-11-28T09:00:00+09:00",
+    "generation": "7세대 (GN7)",
+    "imageName": "ListingGrandeur",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Hyundai_Grandeur_Calligraphy_GN7_Biophilic_Blue_Pearl_(5)_(cropped).jpg"
+  },
+  {
+    "id": "santafe",
+    "manufacturer": "현대",
+    "model": "싼타페",
+    "year": 2024,
+    "fuel": "휘발유",
+    "trim": "프레스티지",
+    "distanceKM": 58200,
+    "cashWon": 25900000,
+    "status": "판매 중",
+    "verifiedOptions": [
+      "rear_camera",
+      "tpms"
+    ],
+    "registeredAt": "2026-11-21T09:00:00+09:00",
+    "checkedAt": "2026-11-28T09:00:00+09:00",
+    "generation": "5세대 (MX5)",
+    "imageName": "ListingSantafe",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:2024_Hyundai_Santa_Fe_Luxury_AWD_in_Hampton_Grey,_front_left,_2024-06-30.jpg"
+  },
+  {
+    "id": "ev3",
+    "manufacturer": "기아",
+    "model": "EV3",
+    "year": 2024,
+    "fuel": "전기",
+    "trim": "에어",
+    "distanceKM": 19300,
+    "cashWon": 31600000,
+    "status": "판매 중",
+    "verifiedOptions": [
+      "rear_camera",
+      "smart_key"
+    ],
+    "registeredAt": "2026-11-20T09:00:00+09:00",
+    "checkedAt": "2026-11-28T09:00:00+09:00",
+    "generation": "1세대 (SV)",
+    "imageName": "ListingEv3",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Kia_EV3_GT-Line_Automesse_Ludwigsburg_2025_DSC_2635_(cropped).jpg"
+  },
+  {
+    "id": "sportage",
+    "manufacturer": "기아",
+    "model": "스포티지",
+    "year": 2022,
+    "fuel": "하이브리드",
+    "trim": "노블레스",
+    "distanceKM": 36500,
+    "cashWon": 27900000,
+    "status": "판매 중",
+    "verifiedOptions": [
+      "rear_camera",
+      "seat_heat",
+      "bluetooth"
+    ],
+    "registeredAt": "2026-11-19T09:00:00+09:00",
+    "checkedAt": "2026-11-28T09:00:00+09:00",
+    "generation": "5세대 (NQ5)",
+    "imageName": "ListingSportage",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:2025_Kia_Sportage_S_front_only.jpg"
+  },
+  {
+    "id": "sorento",
+    "manufacturer": "기아",
+    "model": "쏘렌토",
+    "year": 2023,
+    "fuel": "디젤",
+    "trim": "프레스티지",
+    "distanceKM": 48400,
+    "cashWon": 29100000,
+    "status": "판매 중",
+    "verifiedOptions": [
+      "rear_camera",
+      "navigation"
+    ],
+    "registeredAt": "2026-11-18T09:00:00+09:00",
+    "checkedAt": "2026-11-28T09:00:00+09:00",
+    "generation": "4세대 (MQ4)",
+    "imageName": "ListingSorento",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:2024_Kia_Sorento_X-Line_SX_Prestige_(facelift),_front_12.20.24.jpg"
+  },
+  {
+    "id": "k5",
+    "manufacturer": "기아",
+    "model": "K5",
+    "year": 2021,
+    "fuel": "LPG",
+    "trim": "프레스티지",
+    "distanceKM": 87500,
+    "cashWon": 17300000,
+    "status": "판매 중",
+    "verifiedOptions": [
+      "rear_camera",
+      "tpms"
+    ],
+    "registeredAt": "2026-11-17T09:00:00+09:00",
+    "checkedAt": "2026-11-28T09:00:00+09:00",
+    "generation": "3세대 (DL3)",
+    "imageName": "ListingK5",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:2022_Kia_K5_GT-Line_in_Pacific_Blue,_Front_Left,_09-05-2022.jpg"
+  },
+  {
+    "id": "carnival",
+    "manufacturer": "기아",
+    "model": "카니발",
+    "year": 2022,
+    "fuel": "디젤",
+    "trim": "노블레스",
+    "distanceKM": 53900,
+    "cashWon": 30200000,
+    "status": "판매 중",
+    "verifiedOptions": [
+      "rear_camera",
+      "seat_heat",
+      "smart_key"
+    ],
+    "registeredAt": "2026-11-16T09:00:00+09:00",
+    "checkedAt": "2026-11-28T09:00:00+09:00",
+    "generation": "4세대 (KA4)",
+    "imageName": "ListingCarnival",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:2025_Kia_Carnival_Hybrid_EX,_front_right,_10-12-2025.jpg"
+  },
+  {
+    "id": "seltos",
+    "manufacturer": "기아",
+    "model": "셀토스",
+    "year": 2023,
+    "fuel": "휘발유",
+    "trim": "트렌디",
+    "distanceKM": 24300,
+    "cashWon": 19500000,
+    "status": "판매 중",
+    "verifiedOptions": [
+      "rear_camera",
+      "bluetooth"
+    ],
+    "registeredAt": "2026-11-15T09:00:00+09:00",
+    "checkedAt": "2026-11-28T09:00:00+09:00",
+    "generation": "1세대 (SP2)",
+    "imageName": "ListingSeltos",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Kia_Seltos_SP2_PE_Snow_White_Pearl_(17)_(cropped).jpg"
+  },
+  {
+    "id": "k8",
+    "manufacturer": "기아",
+    "model": "K8",
+    "year": 2022,
+    "fuel": "하이브리드",
+    "trim": "노블레스",
+    "distanceKM": 35600,
+    "cashWon": 29800000,
+    "status": "판매 중",
+    "verifiedOptions": [
+      "rear_camera",
+      "navigation"
+    ],
+    "registeredAt": "2026-11-14T09:00:00+09:00",
+    "checkedAt": "2026-11-28T09:00:00+09:00",
+    "generation": "1세대 (GL3)",
+    "imageName": "ListingK8",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Kia_K8_Hybrid_GL3_HEV_Snow_White_Pearl_(1)_(cropped).jpg"
+  },
+  {
+    "id": "tucson-b",
+    "manufacturer": "현대",
+    "model": "투싼",
+    "year": 2022,
+    "fuel": "디젤",
+    "trim": "모던",
+    "distanceKM": 76600,
+    "cashWon": 19550000,
+    "status": "판매 중",
+    "verifiedOptions": [
+      "rear_camera",
+      "seat_heat",
+      "tpms"
+    ],
+    "registeredAt": "2026-11-13T09:00:00+09:00",
+    "checkedAt": "2026-11-28T09:00:00+09:00",
+    "generation": "4세대 (NX4)",
+    "imageName": "ListingTucson",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Hyundai_Tucson_1.6_T-GDI_PHEV_Prime_(IV)_%E2%80%93_f_05072025.jpg"
+  },
+  {
+    "id": "kona-b",
+    "manufacturer": "현대",
+    "model": "코나",
+    "year": 2023,
+    "fuel": "휘발유",
+    "trim": "모던",
+    "distanceKM": 46500,
+    "cashWon": 20050000,
+    "status": "판매 중",
+    "verifiedOptions": [
+      "rear_camera",
+      "smart_key"
+    ],
+    "registeredAt": "2026-11-12T09:00:00+09:00",
+    "checkedAt": "2026-11-28T09:00:00+09:00",
+    "generation": "2세대 (SX2)",
+    "imageName": "ListingKona",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Hyundai_Kona_N_Line_(SX2)_DSC_8250.jpg"
+  },
+  {
+    "id": "avante-b",
+    "manufacturer": "현대",
+    "model": "아반떼",
+    "year": 2021,
+    "fuel": "휘발유",
+    "trim": "스마트",
+    "distanceKM": 82000,
+    "cashWon": 12950000,
+    "status": "판매 중",
+    "verifiedOptions": [
+      "rear_camera",
+      "bluetooth"
+    ],
+    "registeredAt": "2026-11-11T09:00:00+09:00",
+    "checkedAt": "2026-11-28T09:00:00+09:00",
+    "generation": "7세대 (CN7)",
+    "imageName": "ListingAvante",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:2023_Hyundai_Elantra_Limited_in_Silver,_front_left,_04-04-2026.jpg"
+  },
+  {
+    "id": "sonata-b",
+    "manufacturer": "현대",
+    "model": "쏘나타",
+    "year": 2021,
+    "fuel": "LPG",
+    "trim": "프리미엄",
+    "distanceKM": 87600,
+    "cashWon": 14650000,
+    "status": "판매 중",
+    "verifiedOptions": [
+      "rear_camera",
+      "seat_heat",
+      "navigation"
+    ],
+    "registeredAt": "2026-11-10T09:00:00+09:00",
+    "checkedAt": "2026-11-28T09:00:00+09:00",
+    "generation": "8세대 (DN8)",
+    "imageName": "ListingSonata",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:2024_Hyundai_Sonata_SEL,_front_right.jpg"
+  },
+  {
+    "id": "grandeur-b",
+    "manufacturer": "현대",
+    "model": "그랜저",
+    "year": 2023,
+    "fuel": "하이브리드",
+    "trim": "프리미엄",
+    "distanceKM": 56000,
+    "cashWon": 30550000,
+    "status": "판매 중",
+    "verifiedOptions": [
+      "rear_camera",
+      "tpms"
+    ],
+    "registeredAt": "2026-11-09T09:00:00+09:00",
+    "checkedAt": "2026-11-28T09:00:00+09:00",
+    "generation": "7세대 (GN7)",
+    "imageName": "ListingGrandeur",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Hyundai_Grandeur_Calligraphy_GN7_Biophilic_Blue_Pearl_(5)_(cropped).jpg"
+  },
+  {
+    "id": "santafe-b",
+    "manufacturer": "현대",
+    "model": "싼타페",
+    "year": 2024,
+    "fuel": "휘발유",
+    "trim": "프레스티지",
+    "distanceKM": 72700,
+    "cashWon": 24650000,
+    "status": "판매 중",
+    "verifiedOptions": [
+      "rear_camera",
+      "smart_key"
+    ],
+    "registeredAt": "2026-11-08T09:00:00+09:00",
+    "checkedAt": "2026-11-28T09:00:00+09:00",
+    "generation": "5세대 (MX5)",
+    "imageName": "ListingSantafe",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:2024_Hyundai_Santa_Fe_Luxury_AWD_in_Hampton_Grey,_front_left,_2024-06-30.jpg"
+  },
+  {
+    "id": "ev3-b",
+    "manufacturer": "기아",
+    "model": "EV3",
+    "year": 2024,
+    "fuel": "전기",
+    "trim": "에어",
+    "distanceKM": 33800,
+    "cashWon": 30350000,
+    "status": "판매 중",
+    "verifiedOptions": [
+      "rear_camera",
+      "seat_heat",
+      "bluetooth"
+    ],
+    "registeredAt": "2026-11-07T09:00:00+09:00",
+    "checkedAt": "2026-11-28T09:00:00+09:00",
+    "generation": "1세대 (SV)",
+    "imageName": "ListingEv3",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Kia_EV3_GT-Line_Automesse_Ludwigsburg_2025_DSC_2635_(cropped).jpg"
+  },
+  {
+    "id": "sportage-b",
+    "manufacturer": "기아",
+    "model": "스포티지",
+    "year": 2022,
+    "fuel": "하이브리드",
+    "trim": "노블레스",
+    "distanceKM": 51000,
+    "cashWon": 26650000,
+    "status": "판매 중",
+    "verifiedOptions": [
+      "rear_camera",
+      "navigation"
+    ],
+    "registeredAt": "2026-11-06T09:00:00+09:00",
+    "checkedAt": "2026-11-28T09:00:00+09:00",
+    "generation": "5세대 (NQ5)",
+    "imageName": "ListingSportage",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:2025_Kia_Sportage_S_front_only.jpg"
+  },
+  {
+    "id": "sorento-b",
+    "manufacturer": "기아",
+    "model": "쏘렌토",
+    "year": 2023,
+    "fuel": "디젤",
+    "trim": "프레스티지",
+    "distanceKM": 62900,
+    "cashWon": 26700000,
+    "status": "판매 중",
+    "verifiedOptions": [
+      "rear_camera",
+      "tpms"
+    ],
+    "registeredAt": "2026-11-05T09:00:00+09:00",
+    "checkedAt": "2026-11-28T09:00:00+09:00",
+    "generation": "4세대 (MQ4)",
+    "imageName": "ListingSorento",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:2024_Kia_Sorento_X-Line_SX_Prestige_(facelift),_front_12.20.24.jpg"
+  },
+  {
+    "id": "k5-b",
+    "manufacturer": "기아",
+    "model": "K5",
+    "year": 2021,
+    "fuel": "LPG",
+    "trim": "프레스티지",
+    "distanceKM": 102000,
+    "cashWon": 16050000,
+    "status": "판매 종료",
+    "verifiedOptions": [
+      "rear_camera",
+      "seat_heat",
+      "smart_key"
+    ],
+    "registeredAt": "2026-11-04T09:00:00+09:00",
+    "checkedAt": "2026-11-28T09:00:00+09:00",
+    "generation": "3세대 (DL3)",
+    "imageName": "ListingK5",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:2022_Kia_K5_GT-Line_in_Pacific_Blue,_Front_Left,_09-05-2022.jpg"
+  },
+  {
+    "id": "ioniq6",
+    "manufacturer": "현대",
+    "model": "아이오닉 6",
+    "year": 2023,
+    "trim": "롱레인지",
+    "fuel": "전기",
+    "distanceKM": 21000,
+    "cashWon": 31200000,
+    "status": "판매 중",
+    "checkedAt": "2026-11-28T09:00:00+09:00",
+    "registeredAt": "2026-11-02T09:00:00+09:00",
+    "verifiedOptions": [
+      "rear_camera",
+      "navigation",
+      "heat_pump",
+      "bluetooth"
+    ],
+    "generation": "1세대 (CE)",
+    "imageName": "ListingIoniq6",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:2023_Hyundai_Ioniq_6_Limited,_front_4.27.23.jpg"
+  },
+  {
+    "id": "ev9",
+    "manufacturer": "기아",
+    "model": "EV9",
+    "year": 2024,
+    "trim": "에어",
+    "fuel": "전기",
+    "distanceKM": 25000,
+    "cashWon": 54900000,
+    "status": "판매 중",
+    "checkedAt": "2026-11-28T09:00:00+09:00",
+    "registeredAt": "2026-11-02T09:00:00+09:00",
+    "verifiedOptions": [
+      "rear_camera",
+      "navigation",
+      "heat_pump"
+    ],
+    "generation": "1세대 (MV)",
+    "imageName": "ListingEv9",
+    "photoSource": "https://commons.wikimedia.org/wiki/File:Kia_EV9_1X7A2472.jpg"
+  }
+]

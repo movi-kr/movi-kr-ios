@@ -6,7 +6,7 @@
 
 | 파일 또는 폴더 | 맡은 일 |
 |---|---|
-| [MyApp.swift](Movi/MyApp.swift) | 앱의 첫 창에서 `ContentView`를 보여줍니다. |
+| [MyApp.swift](Movi/MyApp.swift) | 앱의 첫 창에서 `MainTabsView`를 엽니다. 네 탭 중 검색 탭이 `ContentView`입니다. |
 | [ContentView.swift](Movi/ContentView.swift) | 검색어와 열린 화면을 기억하고, 각 화면에 매물 조회 함수를 전달합니다. |
 | [ListingSearch/](Movi/Features/ListingSearch/) | 검색 시작, 검색어 입력, 매물 결과 화면이 있습니다. 화면에서 사용하는 버튼과 카드는 `Components/`에 있습니다. |
 | [VehicleSearchCatalog.swift](Movi/Features/ListingSearch/Domain/VehicleSearchCatalog.swift) | 차량 데이터와 검색 규칙을 담습니다. 검색 결과를 화면에 표시하는 방식은 각 화면에서 결정합니다. |
@@ -14,7 +14,17 @@
 
 `@State`는 화면이 기억하는 값입니다. `ContentView`의 검색어를 입력 화면에서도 고칠 수 있게 `$keyword`로 전달하면 입력 화면이 `@Binding`으로 같은 값을 읽고 씁니다. 버튼의 동작은 부모 화면이 클로저로 전달합니다.
 
-현재 검색은 앱에 들어 있는 예시 데이터를 사용합니다. 서버를 연결할 때는 `ContentView`의 `loadListings`와 시작 화면의 전체 매물 수를 API 응답에 연결합니다. 앱에서 아직 연결하지 않은 흐름은 구매 조건 편집과 다른 하단 탭입니다. 모델로 찾기는 로컬 예시 목록에서 제조사·모델·연식을 선택합니다.
+## UC11 구현과 자료 기준
+
+검색어 입력 → 모델 후보 선택 → 적용한 구매 조건과 함께 조회합니다. 목록은 최초 등록 순서로 20건씩 이어지며 판매 종료 매물은 신규 검색에서 제외합니다. ‘간단히 보기’에서 ‘차량 상세 보기’를 누르면 같은 매물 ID의 정보를 엽니다. 홈·비교·마이페이지에는 탭 이동을 확인할 수 있는 로컬 화면이 있습니다.
+
+- [SampleListings.json](Movi/Features/ListingSearch/Domain/SampleListings.json)은 17개 차종의 가상 매물 27건입니다. 판매 종료 1건을 제외한 기본 검색 결과는 26건입니다. 연식·트림·주행거리·장착 옵션·판매 상태·가격은 개발용 조합입니다. 표기용 문자열과 필터 모두 같은 원 단위 정수 `cashWon`을 읽습니다.
+- 제조사와 모델명은 공식 차종 목록을 참고했습니다. [현대자동차 모델](https://www.hyundai.com/kr/ko/e/menu-list) · [기아 승용](https://www.kia.com/kr/vehicles/sedan) · [기아 RV](https://www.kia.com/kr/vehicles/rv) · [기아 전기차](https://www.kia.com/kr/vehicles/ev)
+- 아이오닉 5와 EV6는 기존 디자인 에셋을 사용합니다. 추가된 사진은 차종 대표 사진이며 촬영 차량의 연식·트림·색상은 개발용 매물과 다를 수 있습니다. 원본, 촬영자, 라이선스, 변환 내역은 앱 리소스에 보관합니다. [사진 출처](Movi/Resources/PhotoCredits.txt)
+- 기획서의 F03·F04는 서버의 수동·CSV 등록, 행 단위 충돌 처리와 가격·판매 상태 이력을 다룹니다. 현재 iOS 목록·상세는 번들 안의 고정 데이터로 동작합니다. 서버 연동 후 상세 진입 사이의 가격 변경·종료·삭제 및 복귀 재조회 검증이 필요합니다.
+- 검색 후보·제조사·모델·연식·옵션 사전은 로컬 조회입니다. 이전 비교 단계에서 넘어온 세대·트림 불일치 복구, 운영 환경의 성능 목표와 지원 기기 검증은 남아 있습니다. [UC11 기획서](https://app.notion.com/p/UC-11-427c3b08c7848126bd57da7bcbbdb684) · [UC11 시안](https://www.figma.com/design/bmOi1KseXE83kxhEdD6ZWY/MOVI?node-id=140-2011)
+
+Xcode의 Scheme → Run → Arguments에 `-fail-list` 또는 `-fail-next`를 추가하면 첫 조회나 추가 조회 실패를 한 번 재현합니다. `-fail-candidates`, `-fail-manufacturer`, `-fail-model`, `-fail-year`, `-fail-options`도 같은 방식입니다. 다음 시도는 정상 처리되며 Release에서는 이 인자를 무시합니다.
 
 ## 테스트
 

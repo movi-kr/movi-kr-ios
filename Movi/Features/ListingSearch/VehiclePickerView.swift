@@ -7,6 +7,14 @@ struct VehiclePickerView: View {
         case model(VehicleManufacturer)
         case year(VehicleModel)
 
+        var operation: String {
+            switch self {
+            case .manufacturer: "manufacturer"
+            case .model: "model"
+            case .year: "year"
+            }
+        }
+
         var title: String {
             switch self {
             case .manufacturer: "제조사 선택"
@@ -28,15 +36,11 @@ struct VehiclePickerView: View {
 
             ScrollView {
                 LazyVStack(alignment: .leading, spacing: AppSpacing.small) {
-                    choices
+                    SearchChoices(operation: step.operation, name: "선택 목록") { choices }
+                        .id(step)
                 }
                 .padding(.horizontal, AppSpacing.large)
                 .padding(.vertical, AppSpacing.medium)
-            }
-            .safeAreaInset(edge: .bottom, spacing: 0) {
-                VehicleSearchDock()
-                    .padding(.horizontal, AppSpacing.large)
-                    .padding(.bottom, AppSpacing.medium)
             }
             .ignoresSafeArea(.container, edges: .bottom)
         }

@@ -11,12 +11,17 @@ struct PurchaseRange: Hashable, Sendable {
         let input = raw.trimmingCharacters(in: .whitespacesAndNewlines)
         if input.isEmpty { return nil }
         if input.hasPrefix("-") { throw Invalid.negative }
-        guard input.range(of: #"^(?:[0-9]+|[0-9]{1,3}(?:,[0-9]{3})+)(?:\.[0-9]+)?$"#, options: .regularExpression) != nil else { throw Invalid.format }
+        guard
+            input.range(
+                of: #"^(?:[0-9]+|[0-9]{1,3}(?:,[0-9]{3})+)(?:\.[0-9]+)?$"#, options: .regularExpression)
+                != nil
+        else { throw Invalid.format }
         let parts = input.replacingOccurrences(of: ",", with: "").components(separatedBy: ".")
         let fraction = parts.count == 2 ? parts[1] : ""
         if !budget && !fraction.isEmpty { throw Invalid.integer }
         if fraction.count > 4 { throw Invalid.precision }
-        let digits = budget ? parts[0] + fraction + String(repeating: "0", count: 4 - fraction.count) : parts[0]
+        let digits =
+            budget ? parts[0] + fraction + String(repeating: "0", count: 4 - fraction.count) : parts[0]
         guard let value = Int(digits) else { throw Invalid.overflow }
         return value
     }
@@ -39,9 +44,10 @@ struct PurchaseRange: Hashable, Sendable {
     }
 
     func error(budget: Bool) -> String? {
-        do { _ = try bounds(budget: budget); return nil }
-        catch let error as Invalid { return error.rawValue }
-        catch { return Invalid.format.rawValue }
+        do {
+            _ = try bounds(budget: budget)
+            return nil
+        } catch let error as Invalid { return error.rawValue } catch { return Invalid.format.rawValue }
     }
 
     func label(unit: String) -> String? {
@@ -62,13 +68,19 @@ struct PurchaseConditions: Hashable, Sendable {
 
     var label: String {
         let names = PurchaseOptions.names(for: options)
-        let optionLabel = names.count > 2 ? "\(names[0]) 외 \(names.count - 1)개" : names.joined(separator: ", ")
-        let parts = [fuel == "전체" ? nil : fuel, mileage.label(unit: "km"), budget.label(unit: "만 원").map { "현금 " + $0 }, optionLabel.isEmpty ? nil : optionLabel].compactMap { $0 }
+        let optionLabel =
+            names.count > 2 ? "\(names[0]) 외 \(names.count - 1)개" : names.joined(separator: ", ")
+        let parts = [
+            fuel == "전체" ? nil : fuel, mileage.label(unit: "km"),
+            budget.label(unit: "만 원").map { "현금 " + $0 }, optionLabel.isEmpty ? nil : optionLabel,
+        ].compactMap { $0 }
         return parts.isEmpty ? "제한 없음" : parts.joined(separator: " · ")
     }
 
     func includes(_ listing: VehicleListing) -> Bool {
-        guard fuel == "전체" || fuel == listing.fuel, options.isSubset(of: listing.verifiedOptions) else { return false }
+        guard fuel == "전체" || fuel == listing.fuel, options.isSubset(of: listing.verifiedOptions) else {
+            return false
+        }
         do {
             if let km = try mileage.bounds(budget: false), !km.contains(listing.distanceKM) { return false }
             if let won = try budget.bounds(budget: true) {
