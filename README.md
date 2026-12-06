@@ -1,6 +1,24 @@
-# MOVI iOS
+# movi iOS
 
-`Movi.xcodeproj`를 Xcode에서 열고 `Movi` 스킴과 iPhone 시뮬레이터를 선택해 실행합니다. 홈 화면에 표시되는 앱 이름은 `Movi/Info.plist`의 `CFBundleDisplayName`에 있습니다.
+movi는 원하는 차종과 구매 조건에 맞는 차량 매물을 찾아보는 iPhone 앱입니다. 현재 개발 중인 핵심 기능은 **UC11 차량 검색**입니다. 검색 결과에서 현금 가격을 확인하고, 관심 있는 매물을 펼쳐 주행거리·트림·옵션을 살펴볼 수 있습니다.
+
+## 앱에서 할 수 있는 일
+
+| 기능 | 이용 방법 |
+|---|---|
+| 모델명으로 검색 | 검색창에 ‘아이오닉’을 입력한 뒤 모델명과 연식 범위를 보고 원하는 모델을 선택합니다. |
+| 차종과 구매 조건으로 검색 | 제조사 → 모델 → 연식 순으로 선택하거나 가격·주행거리·옵션 조건을 설정합니다. 두 조건을 함께 적용할 수 있습니다. |
+| 매물 목록과 상세 | 등록일이 최신인 매물부터 20건씩 확인합니다. 카드의 ‘간단히 보기’를 펼치고 ‘차량 상세 보기’를 눌러 상세 화면을 엽니다. |
+| 홈·비교·마이페이지 | 로컬 예시 화면입니다. 하단 바에서 탭을 전환해 차량 미리보기, 두 차량 비교, 게스트 프로필을 확인할 수 있습니다. |
+
+## 처음 실행하기
+
+1. Mac에서 Xcode 27.2와 iOS 시뮬레이터 런타임을 준비합니다. CI도 Xcode 27.2를 사용합니다.
+2. 저장소 루트에서 `open Movi.xcodeproj`를 실행합니다.
+3. Xcode 상단에서 `Movi` 스킴과 iPhone 시뮬레이터를 선택하고 **⌘R**을 누릅니다.
+4. 처음 열리는 검색 탭에서 조건 없이 매물 검색 버튼을 누르면 기본 목록을 볼 수 있습니다.
+
+앱은 Swift와 SwiftUI로 작성했고, 테스트는 Swift Package Manager와 Swift Testing으로 실행합니다. 차량 데이터와 사진을 앱에 포함하므로 로컬 서버나 API 키 없이 검색 흐름을 확인할 수 있습니다. 앱 표시 이름 `movi`와 Pretendard 폰트 등록은 [Info.plist](Movi/Info.plist)에서 관리합니다.
 
 ## 검색 코드를 읽는 순서
 
@@ -21,7 +39,7 @@
 
 ## UC11 구현과 자료 기준
 
-검색어 입력 → 모델 후보 선택 → 적용한 구매 조건과 함께 조회합니다. 목록은 최초 등록 순서로 20건씩 이어지며 판매 종료 매물은 신규 검색에서 제외합니다. ‘간단히 보기’에서 ‘차량 상세 보기’를 누르면 같은 매물 ID의 정보를 엽니다. 홈·비교·마이페이지에는 탭 이동을 확인할 수 있는 로컬 화면이 있습니다.
+검색어 입력 → 모델 후보 선택 → 적용한 구매 조건과 함께 조회합니다. 판매 종료 매물은 신규 검색에서 제외합니다. ‘간단히 보기’에서 ‘차량 상세 보기’를 누르면 같은 매물 ID의 정보를 엽니다. 홈·비교·마이페이지에는 탭 이동을 확인할 수 있는 로컬 화면이 있습니다.
 
 - [SampleListings.json](Movi/Features/Listings/Fixtures/SampleListings.json)은 17개 차종의 가상 매물 27건입니다. 판매 종료 1건을 제외한 기본 검색 결과는 26건입니다. 연식·트림·주행거리·장착 옵션·판매 상태·가격은 개발용 조합입니다. 표기용 문자열과 필터 모두 같은 원 단위 정수 `cashWon`을 읽습니다.
 - 제조사와 모델명은 공식 차종 목록을 참고했습니다. [현대자동차 모델](https://www.hyundai.com/kr/ko/e/menu-list) · [기아 승용](https://www.kia.com/kr/vehicles/sedan) · [기아 RV](https://www.kia.com/kr/vehicles/rv) · [기아 전기차](https://www.kia.com/kr/vehicles/ev)
@@ -35,8 +53,8 @@ Xcode의 Scheme → Run → Arguments에 `-fail-list` 또는 `-fail-next`를 추
 
 프로젝트 루트에서 `swift test`를 실행합니다. [VehicleSearchTests.swift](Tests/VehicleSearchTests/VehicleSearchTests.swift)가 제조사·모델 검색, 공백 입력, 차종 없음과 매물 0건의 구분, 제조사·모델·연식 조건을 검증합니다.
 
-## GitHub Actions CI
+## 브랜치와 GitHub Actions
 
-[워크플로 파일](.github/workflows/ios-ci.yml)이 포함된 브랜치에서 `main`으로 PR을 열거나 새 커밋을 푸시하면 PR의 **Checks → iOS build and tests**에서 결과를 볼 수 있습니다. `main`에 푸시할 때도 실행됩니다.
+기능 브랜치의 PR은 `develop`을 대상으로 올립니다. PR 본문에는 변경 이유와 리뷰어가 재현할 확인 절차를 적습니다. [공통 PR 템플릿](.github/pull_request_template.md)
 
-Xcode 27.2로 Movi 앱을 iOS 시뮬레이터용으로 빌드한 뒤, `swift test`로 Swift 패키지의 단위 테스트를 실행합니다. 실패한 단계의 로그는 해당 체크에서 확인합니다. 이 검사를 머지 조건으로 쓰려면 첫 실행 후 저장소의 `main` 브랜치 규칙에서 `iOS build and tests`를 필수 상태 검사로 지정하세요.
+`develop` 또는 `main`을 대상으로 PR을 열거나 갱신하면 **Checks → iOS build and tests**에서 결과를 볼 수 있습니다. 두 브랜치에 직접 반영된 커밋도 검사합니다. CI는 Xcode 27.2로 시뮬레이터용 앱을 빌드한 뒤 `swift test`를 실행합니다. 실패한 단계의 로그는 해당 체크에서 확인할 수 있습니다. [CI 워크플로](.github/workflows/ios-ci.yml)
